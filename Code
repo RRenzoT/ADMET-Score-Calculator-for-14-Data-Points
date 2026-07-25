@@ -1,0 +1,66 @@
+import math
+
+# Adds constants in the formula
+AmesMutagenicity = 0.7142
+AcuteOralToxicity = 0.7052
+Caco2Permeability = 0.40032
+CYP1A2Inhibitor = 0.29195
+CYP2C19Inhibitor = 0.3334
+CYP2C9Inhibitor = 0.3698
+CYP2D6Inhibitor = 0.33085
+CYP2D6Substrate = 0.2963
+CYP3A4Inhibitor = 0.5304
+CYP3A4Substrate = 0.40776
+HumanIntestinalAbsorption = 0.7821
+PgpInhibitor = 0.43376 
+PgpSubstrate = 0.43192
+hERGInhibitor = 0.5049
+M1M2List = [AmesMutagenicity, AcuteOralToxicity, Caco2Permeability, CYP1A2Inhibitor, CYP2C19Inhibitor, CYP2C9Inhibitor, CYP2D6Inhibitor, CYP2D6Substrate, CYP3A4Inhibitor, CYP3A4Substrate, HumanIntestinalAbsorption, PgpInhibitor, PgpSubstrate, hERGInhibitor]
+Denominator = sum(M1M2List)
+
+#Adds the ADMET screening consensus scores (From 0 to 1) as inputs
+AM = input("Ames Mutagenicity: ")
+AOT = input("Acute Oral Toxicity: ")
+C2P = input("Caco2 Permeabiity: ")
+C1A2I = input("CYPIA2 Inhibitor: ")
+C2C19I = input("CYP2C19 Inhibitor: ")
+C2C9I = input("CYP2C9 Inhibitor: ")
+C2D6I = input("CYP2D6 Inhibitor: ")
+C2D6S = input("CYP2D6 Substrate: ")
+C3A4I = input("CYP23A4 Inhibitor: ")
+C3A4S = input("CYP23A4 Substrate: ")
+HIA = input("Human Intestinal Absorption: ")
+PGPI = input("P-gp Inhibitor: ")
+PGPS = input("P-gp Substrate: ")
+HERG = input("hERG Inhibitor: ")
+PList = [AM, AOT, C2P, C1A2I, C2C19I, C2C9I, C2D6I, C2D6S, C3A4I, C3A4S, HIA, PGPI, PGPS, HERG]
+
+#Creates ADMETScore and Info For Table 2
+M1M2PList = [M1M2 * float(P) for M1M2, P in zip(M1M2List, PList)]
+Numerator = sum(M1M2PList)
+ADMETScore = Numerator/Denominator
+Absorption = (float(HIA) + float(C2P))/2
+Distribution = (float(PGPI) + float(PGPS))/2
+Metabolism = (float(C1A2I) + float (C2C19I) + float(C2C9I) + float(C2D6I) + float(C2D6S) + float(C3A4I) + float(C3A4S))/7
+Toxicity = (float(AM) + float(AOT) + float(HERG))/3
+RedFlags = 0
+YellowFlags = 0
+GreenFlags = 0
+for i in PList:
+  if float(i) == 0:
+    RedFlags += 1
+
+
+# Printing of Information
+print("Absorption Average: ", Absorption)
+print("Distribution Average: ", Distribution)
+print("Metabolism Average: ", Metabolism)
+print("Toxicity Average: ", Toxicity)
+print("Liable Points: ", RedFlags)
+print("Mixed Points: ", RedFlags)
+print("Consensus Points: ", RedFlags)
+print("ADMET Score: ", ADMETScore)
+if ADMETScore >= 0.5:
+  print("Promising Compound")
+else:
+  print("Not Promising Compound")
