@@ -18,7 +18,7 @@ hERGInhibitor = 0.5049
 M1M2List = [AmesMutagenicity, AcuteOralToxicity, Caco2Permeability, CYP1A2Inhibitor, CYP2C19Inhibitor, CYP2C9Inhibitor, CYP2D6Inhibitor, CYP2D6Substrate, CYP3A4Inhibitor, CYP3A4Substrate, HumanIntestinalAbsorption, PgpInhibitor, PgpSubstrate, hERGInhibitor]
 Denominator = sum(M1M2List)
 
-#Adds the ADMET screening consensus scores (From 0 to 1) as inputs
+# Adds the ADMET screening consensus scores (From 0 to 1) as inputs
 AM = input("Ames Mutagenicity: ")
 AOT = input("Acute Oral Toxicity: ")
 C2P = input("Caco2 Permeabiity: ")
@@ -49,7 +49,10 @@ GreenFlags = 0
 for i in PList:
   if float(i) == 0:
     RedFlags += 1
-
+  if float(i) > 0 and float(i) < 1:
+    YellowFlags += 1
+  if float(i) == 1:
+    GreenFlags += 1
 
 # Printing of Information
 print("Absorption Average: ", Absorption)
@@ -57,8 +60,8 @@ print("Distribution Average: ", Distribution)
 print("Metabolism Average: ", Metabolism)
 print("Toxicity Average: ", Toxicity)
 print("Liable Points: ", RedFlags)
-print("Mixed Points: ", RedFlags)
-print("Consensus Points: ", RedFlags)
+print("Mixed Points: ", YellowFlags)
+print("Consensus Points: ", GreenFlags)
 print("ADMET Score: ", ADMETScore)
 if ADMETScore >= 0.5:
   print("Promising Compound")
